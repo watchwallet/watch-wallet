@@ -1,0 +1,3412 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;title&gt;WatchWallet&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">* {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-sizing: border-box;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">:root {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--primary: #635bff;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--primary-dark: #5048d9;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--green: #16a36d;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--text: #17181c;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--muted: #777b86;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--border: #e7e7ed;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--background: #f6f7fb;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--card: rgba(255,255,255,.88);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">html {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>scroll-behavior: smooth;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">body {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-apple-system,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>BlinkMacSystemFont,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"SF Pro Display",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"Segoe UI",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sans-serif;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>radial-gradient(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>circle at 10% 0%,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rgba(99,91,255,.13),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transparent 30%</p>
+<p class="p1"><span class="Apple-converted-space">    </span>),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>radial-gradient(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>circle at 90% 10%,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rgba(130,100,255,.10),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transparent 25%</p>
+<p class="p1"><span class="Apple-converted-space">    </span>),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>var(--background);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 100vh;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">button,</p>
+<p class="p1">input {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font: inherit;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">button {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor: pointer;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.hidden {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: none !important;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>AUTH</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-screen {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 100vh;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 25px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-card {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width: 450px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rgba(255,255,255,.82);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>backdrop-filter: blur(25px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-webkit-backdrop-filter: blur(25px);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid rgba(255,255,255,.8);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 30px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 36px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 30px 90px rgba(50,45,120,.14);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.logo {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 900;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: -1.5px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.logo span {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--primary);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-subtitle {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 28px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.5;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-tabs {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns: 1fr 1fr;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 5px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #f0f0f5;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 14px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 24px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-tab {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: transparent;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 10px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 750;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-tab.active {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--primary);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 3px 12px rgba(0,0,0,.07);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-form {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: none;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-form.active {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: block;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-field {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 17px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-field label {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: block;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 750;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 7px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-field input {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 14px 15px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>outline: none;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: .2s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-field input:focus {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-color: var(--primary);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 0 0 4px rgba(99,91,255,.1);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-button {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 15px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>linear-gradient(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>135deg,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#635bff,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#7a70ff</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 10px 25px rgba(99,91,255,.25);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: .2s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform: translateY(-2px);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 15px 30px rgba(99,91,255,.32);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-message {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height: 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 15px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 700;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-message.error {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #d14343;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.auth-message.success {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--green);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>HEADER</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.topbar {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 72px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>position: sticky;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index: 100;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: space-between;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 0 30px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rgba(255,255,255,.78);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>backdrop-filter: blur(20px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-webkit-backdrop-filter: blur(20px);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-bottom:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1px solid rgba(0,0,0,.06);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.brand {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 23px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 900;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: -.8px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.brand span {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--primary);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.header-right {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 12px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.user-name {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 700;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #555861;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.logout-button {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 1px solid var(--border);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 10px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 9px 14px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 750;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: .2s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.logout-button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #f1f1f5;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>LAYOUT</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.layout {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width: 1500px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: auto;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.sidebar {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 235px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>calc(100vh - 72px);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 25px 15px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-right:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1px solid rgba(0,0,0,.06);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.nav {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: block;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: transparent;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 14px 16px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: left;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 700;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 5px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: .2s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.nav:hover {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: rgba(99,91,255,.07);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--primary);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.nav.active {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>linear-gradient(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>135deg,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rgba(99,91,255,.14),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rgba(99,91,255,.07)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--primary);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.content {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>flex: 1;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width: 1100px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 40px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">h1 {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 32px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: -1px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 0;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.description {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.6;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>BALANCE</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.balance {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position: relative;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow: hidden;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>linear-gradient(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>135deg,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#5144d6,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#7a70ff</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 30px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 25px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 20px 55px rgba(91,80,232,.25);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.balance::after {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>content: "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>position: absolute;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 230px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 230px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>right: -80px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top: -100px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 50%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rgba(255,255,255,.12);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.balance-label {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity: .78;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 14px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.balance-number {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 52px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 900;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: -3px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 5px 0;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.balance-value {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity: .8;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>STATS</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.stats {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: grid;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>repeat(3,1fr);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 16px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 18px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.stat {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--card);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>backdrop-filter: blur(15px);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1px solid rgba(255,255,255,.8);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 22px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 10px 30px rgba(0,0,0,.035);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.stat-label {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 8px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.stat-number {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 25px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 850;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>FILTERS</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.filters {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 8px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 22px 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow-x: auto;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.filter {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1px solid var(--border);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 999px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 9px 16px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 750;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>white-space: nowrap;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: .2s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.filter.active {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--primary);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-color: var(--primary);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 7px 18px rgba(99,91,255,.2);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>CAMPAIGN</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.campaign {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rgba(255,255,255,.9);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1px solid rgba(0,0,0,.06);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 25px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow: hidden;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 25px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 15px 45px rgba(0,0,0,.055);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.video-container {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>aspect-ratio: 16 / 9;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #0d0d0f;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>position: relative;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.video-container iframe {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: block;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.campaign-body {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 24px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.campaign-top {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: space-between;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 15px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.campaign-brand {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--primary);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 11px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 850;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-transform: uppercase;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing: .8px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.campaign-title {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 21px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 850;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 5px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.campaign-description {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height: 1.55;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 10px 0 20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.category {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #f0f0f4;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 7px 11px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 8px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 11px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 750;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: max-content;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>WATCH PANEL</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.watch-panel {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #f7f7fa;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 16px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 16px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 18px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.watch-status {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: space-between;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 10px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 10px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.watch-status-text {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 750;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.timer {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 14px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 850;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--primary);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.progress-track {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 8px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #e2e2e8;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 999px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow: hidden;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.progress-bar {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 0%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>linear-gradient(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>90deg,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#635bff,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#8b84ff</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 999px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width .4s linear;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.campaign-bottom {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: space-between;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap: 15px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 18px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.reward {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--green);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 850;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.watch {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-width: 160px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>height: 46px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>linear-gradient(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>135deg,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#635bff,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#756dff</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: .2s;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 8px 20px rgba(99,91,255,.2);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.watch:hover {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform: translateY(-2px);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.watch:disabled {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor: not-allowed;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #d8d8df;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #777b86;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow: none;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform: none;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>WALLET</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.maintenance {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1px solid var(--border);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 23px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 40px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.badge {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: inline-block;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #fff3d8;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: #b96c00;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 8px 14px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 999px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>HISTORY</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.transaction {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1px solid var(--border);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 15px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 18px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: space-between;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 10px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.transaction-date {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 5px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.positive {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--green);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 850;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>PROFILE</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.profile-card {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1px solid var(--border);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 25px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.field {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 18px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.field label {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: block;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 750;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 7px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.field input {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 14px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1px solid var(--border);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>outline: none;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.primary {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 14px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--primary);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>TOAST</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.toast {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position: fixed;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>right: 22px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>bottom: 22px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: #191a1f;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 15px 20px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 13px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform: translateY(15px);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition: .25s;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index: 300;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 15px 40px rgba(0,0,0,.2);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.toast.show {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>opacity: 1;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform: translateY(0);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>REWARD POPUP</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">.reward-popup {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position: fixed;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>inset: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>z-index: 400;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rgba(15,15,25,.45);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>backdrop-filter: blur(8px);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.reward-card {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 28px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 38px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: calc(100% - 40px);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>max-width: 390px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0 30px 90px rgba(0,0,0,.25);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>animation:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rewardIn .35s ease;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">@keyframes rewardIn {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>from {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform: scale(.9);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>to {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform: scale(1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.reward-icon {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 55px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom: 8px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.reward-card h2 {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin: 5px 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size: 26px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.reward-card p {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: var(--muted);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.reward-close {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 12px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding: 14px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>background: var(--primary);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>color: white;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-weight: 800;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 15px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>MOBILE</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">@media(max-width:800px) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.topbar {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.user-name {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.layout {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sidebar {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>bottom: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>left: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>right: 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 65px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 65px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 5px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rgba(255,255,255,.94);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>backdrop-filter: blur(20px);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 150;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-top:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 10px 3px;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.content {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>28px 15px 95px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stats {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.campaign-top,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.campaign-bottom {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-direction: column;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: stretch;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.watch {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.auth-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 27px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.balance-number {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- =========================</p>
+<p class="p1"><span class="Apple-converted-space">     </span>AUTH SCREEN</p>
+<p class="p1">========================= --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="authScreen"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="auth-screen"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="auth-card"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="logo"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Watch&lt;span&gt;Wallet&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="auth-subtitle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Watch promotional videos.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Earn WatchCoins.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="auth-tabs"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id="loginTab"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class="auth-tab active"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type="button"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Login</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id="signupTab"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class="auth-tab"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type="button"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Sign Up</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- LOGIN --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;form</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id="loginForm"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>class="auth-form active"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="auth-field"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Email</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id="loginEmail"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>type="email"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>placeholder="you@example.com"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>required&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="auth-field"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Password</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id="loginPassword"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>type="password"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>placeholder="Your password"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>required&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class="auth-button"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type="submit"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Login</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/form&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- SIGN UP --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;form</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id="signupForm"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>class="auth-form"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="auth-field"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Name</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id="signupName"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>type="text"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>placeholder="Your name"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>required&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="auth-field"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Email</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id="signupEmail"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>type="email"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>placeholder="you@example.com"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>required&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="auth-field"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Password</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id="signupPassword"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>type="password"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>placeholder="Create a password"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>minlength="4"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>required&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="auth-field"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Confirm Password</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id="signupConfirm"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>type="password"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>placeholder="Confirm password"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>minlength="4"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>required&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class="auth-button"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type="submit"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Create Account</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/form&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id="authMessage"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>class="auth-message"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- =========================</p>
+<p class="p1"><span class="Apple-converted-space">     </span>MAIN APP</p>
+<p class="p1">========================= --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="app"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="hidden"&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;header class="topbar"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="brand"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Watch&lt;span&gt;Wallet&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header-right"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id="headerUserName"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>class="user-name"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id="logoutButton"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>class="logout-button"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>type="button"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>Log Out</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="layout"&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;aside class="sidebar"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">    </span>class="nav active"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data-page="home"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>Home</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">    </span>class="nav"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data-page="campaigns"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>Campaigns</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">    </span>class="nav"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data-page="wallet"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>Wallet</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">    </span>class="nav"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data-page="history"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>History</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">    </span>class="nav"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data-page="profile"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>Profile</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/aside&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;main class="content"&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- HOME --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section id="homePage"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h1&gt;</p>
+<p class="p1">Welcome back 👋</p>
+<p class="p1">&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;p class="description"&gt;</p>
+<p class="p1">Watch available promotional campaigns</p>
+<p class="p1">and earn WatchCoins.</p>
+<p class="p1">&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="balance"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="balance-label"&gt;</p>
+<p class="p1">Your WatchCoin Balance</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="homeCoins"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="balance-number"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">0</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="balance-value"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">Current value:</p>
+<p class="p1">$&lt;span id="homeValue"&gt;0.00&lt;/span&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="stats"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="stat"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="stat-label"&gt;</p>
+<p class="p1">Total Earned</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="earned"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="stat-number"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">0</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="stat"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="stat-label"&gt;</p>
+<p class="p1">Total Redeemed</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="redeemed"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="stat-number"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">0</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="stat"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="stat-label"&gt;</p>
+<p class="p1">Available Campaigns</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="campaignCount"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="stat-number"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">2</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- CAMPAIGNS --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="campaignsPage"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="hidden"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h1&gt;</p>
+<p class="p1">Watch &amp; Earn</p>
+<p class="p1">&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;p class="description"&gt;</p>
+<p class="p1">Start a campaign and keep the video visible</p>
+<p class="p1">while the watch timer runs.</p>
+<p class="p1">If the video leaves the screen,</p>
+<p class="p1">the timer automatically pauses.</p>
+<p class="p1">&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="filters"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="filter active"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>data-category="All"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">All</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="filter"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>data-category="Technology"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">Technology</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="filter"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>data-category="Food"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">Food</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="campaignList"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- WALLET --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="walletPage"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="hidden"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h1&gt;</p>
+<p class="p1">Wallet</p>
+<p class="p1">&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;p class="description"&gt;</p>
+<p class="p1">Your current WatchCoin balance.</p>
+<p class="p1">&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="balance"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="balance-label"&gt;</p>
+<p class="p1">Available WatchCoins</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="walletCoins"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="balance-number"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">0</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="balance-value"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">Current value:</p>
+<p class="p1">$&lt;span id="walletValue"&gt;0.00&lt;/span&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="maintenance"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="badge"&gt;</p>
+<p class="p1">Redemption Coming Soon</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h2&gt;</p>
+<p class="p1">We're preparing the redemption system</p>
+<p class="p1">&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;p&gt;</p>
+<p class="p1">Your WatchCoins are saved to your account.</p>
+<p class="p1">Redemption features will be available soon.</p>
+<p class="p1">&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- HISTORY --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="historyPage"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="hidden"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h1&gt;</p>
+<p class="p1">Transaction History</p>
+<p class="p1">&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;p class="description"&gt;</p>
+<p class="p1">See the rewards you've earned.</p>
+<p class="p1">&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="historyList"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- PROFILE --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="profilePage"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="hidden"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h1&gt;</p>
+<p class="p1">Your Profile</p>
+<p class="p1">&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;p class="description"&gt;</p>
+<p class="p1">Manage your WatchWallet account.</p>
+<p class="p1">&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="profile-card"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="field"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;label&gt;</p>
+<p class="p1">Display Name</p>
+<p class="p1">&lt;/label&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="profileName"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>type="text"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="saveProfile"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="primary"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">Save Changes</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- TOAST --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="toast"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="toast"&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- REWARD POPUP --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">  </span>id="rewardPopup"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>class="reward-popup hidden"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="reward-card"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="reward-icon"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>🎉</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Reward Earned!</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p id="rewardMessage"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>You earned WatchCoins.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id="rewardClose"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>class="reward-close"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>Awesome!</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>CAMPAIGNS</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">const campaigns = [</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "samsung",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>brand: "Samsung",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>title:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Samsung Promotional Campaign",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>description:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Watch the Samsung promotional video for the full required time to earn your WatchCoins.",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>category:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Technology",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>embedUrl:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"https://www.youtube.com/embed/2gYqEi8-am4",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>reward:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>10,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>duration:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>212</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: "coca-cola",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>brand: "Coca-Cola",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>title:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Coca-Cola Promotional Campaign",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>description:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Watch the Coca-Cola promotional video for the full required time to earn your WatchCoins.",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>category:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Food",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>embedUrl:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"https://www.youtube.com/embed/ojGj7Hpa-OQ",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>reward:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>10,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>duration:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>30</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>ACCOUNT SYSTEM</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">let currentUserEmail =</p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.getItem(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"watchwallet_current_user"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">function getAccounts() {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>try {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return JSON.parse(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.getItem(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"watchwallet_accounts"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>) || {};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>} catch {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return {};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">function saveAccounts(accounts) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.setItem(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>"watchwallet_accounts",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>JSON.stringify(accounts)</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">function createUserData(name) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: name,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>coins: 0,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>earned: 0,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>redeemed: 0,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>history: [],</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>earnedCampaigns: []</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">let data =</p>
+<p class="p1"><span class="Apple-converted-space">  </span>createUserData("User");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">let selectedCategory =</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"All";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>LOAD USER</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function loadCurrentUser() {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!currentUserEmail) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const accounts =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>getAccounts();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!accounts[currentUserEmail]) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>data = {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>...createUserData("User"),</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>...accounts[</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentUserEmail</p>
+<p class="p1"><span class="Apple-converted-space">    </span>].data</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>!Array.isArray(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>data.earnedCampaigns</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.earnedCampaigns = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return true;</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>SAVE USER</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function saveCurrentUser() {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!currentUserEmail) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const accounts =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>getAccounts();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!accounts[currentUserEmail]) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>accounts[</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentUserEmail</p>
+<p class="p1"><span class="Apple-converted-space">  </span>].data = data;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveAccounts(accounts);</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>AUTH</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">const loginTab =</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"loginTab"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1">const signupTab =</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"signupTab"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1">const loginForm =</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"loginForm"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1">const signupForm =</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"signupForm"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">function authMessage(</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>type = ""</p>
+<p class="p1">) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const box =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"authMessage"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box.className =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"auth-message " +</p>
+<p class="p1"><span class="Apple-converted-space">    </span>type;</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">loginTab.onclick = () =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>loginTab.classList.add(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>signupTab.classList.remove(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>loginForm.classList.add(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>signupForm.classList.remove(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>authMessage("");</p>
+<p class="p2"><br></p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">signupTab.onclick = () =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>signupTab.classList.add(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>loginTab.classList.remove(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>signupForm.classList.add(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>loginForm.classList.remove(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>authMessage("");</p>
+<p class="p2"><br></p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>SIGN UP</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">signupForm.onsubmit = event =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>event.preventDefault();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const name =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"signupName"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.value</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.trim();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const email =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"signupEmail"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.value</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.trim()</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.toLowerCase();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const password =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"signupPassword"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.value;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const confirm =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"signupConfirm"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.value;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const accounts =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>getAccounts();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>accounts[email]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>authMessage(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"An account with this email already exists.",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"error"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>password.length &lt; 4</p>
+<p class="p1"><span class="Apple-converted-space">  </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>authMessage(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Password must be at least 4 characters.",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"error"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>password !== confirm</p>
+<p class="p1"><span class="Apple-converted-space">  </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>authMessage(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Passwords do not match.",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"error"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>accounts[email] = {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>password:</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>password,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>data:</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>createUserData(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>name</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveAccounts(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>accounts</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentUserEmail =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>email;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.setItem(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>"watchwallet_current_user",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>email</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>data =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>accounts[email].data;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>showApp();</p>
+<p class="p2"><br></p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>LOGIN</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">loginForm.onsubmit = event =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>event.preventDefault();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const email =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"loginEmail"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.value</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.trim()</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.toLowerCase();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const password =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"loginPassword"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.value;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const accounts =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>getAccounts();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const account =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>accounts[email];</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!account) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>authMessage(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Account not found.",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"error"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>account.password !==</p>
+<p class="p1"><span class="Apple-converted-space">    </span>password</p>
+<p class="p1"><span class="Apple-converted-space">  </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>authMessage(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Incorrect password.",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"error"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentUserEmail =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>email;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.setItem(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>"watchwallet_current_user",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>email</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>loadCurrentUser();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>showApp();</p>
+<p class="p2"><br></p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>SHOW APP</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function showApp() {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"authScreen"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.classList</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.add("hidden");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"app"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.classList</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.remove("hidden");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateUI();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderCampaigns();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderHistory();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>showPage("home");</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>LOGOUT</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">document</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"logoutButton"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.onclick = () =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveCurrentUser();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentUserEmail =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>null;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>localStorage.removeItem(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>"watchwallet_current_user"</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"app"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.classList</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.add("hidden");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"authScreen"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.classList</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.remove("hidden");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>loginTab.click();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>UI</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function updateUI() {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"homeCoins"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.coins;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"walletCoins"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.coins;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"homeValue"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>data.coins / 1000</p>
+<p class="p1"><span class="Apple-converted-space">    </span>).toFixed(2);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"walletValue"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>data.coins / 1000</p>
+<p class="p1"><span class="Apple-converted-space">    </span>).toFixed(2);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"earned"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.earned;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"redeemed"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.redeemed;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"profileName"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.value =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.name;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"headerUserName"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.name;</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>FORMAT TIME</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function formatTime(seconds) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const minutes =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Math.floor(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>seconds / 60</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const secs =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Math.floor(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>seconds % 60</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>String(minutes)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.padStart(2,"0")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>+</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>":"</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>+</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>String(secs)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.padStart(2,"0")</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>RENDER CAMPAIGNS</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function renderCampaigns() {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const list =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"campaignList"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>list.innerHTML =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const filtered =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>selectedCategory ===</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"All"</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>? campaigns</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>: campaigns.filter(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>campaign =&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>campaign.category ===</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedCategory</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>filtered.forEach(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>campaign =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const claimed =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>data.earnedCampaigns</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.includes(</p>
+<p class="p1"><span class="Apple-converted-space">            </span>campaign.id</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const card =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.createElement(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"div"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>card.className =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"campaign";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>card.dataset.id =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>campaign.id;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>card.innerHTML = `</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="video-container"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;iframe</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>src="${campaign.embedUrl}"</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>title="${campaign.title}"</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>allowfullscreen&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/iframe&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="campaign-body"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="campaign-top"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="campaign-brand"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>${campaign.brand}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="campaign-title"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>${campaign.title}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="category"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>${campaign.category}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="campaign-description"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>${campaign.description}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="watch-panel"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="watch-status"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">                </span>class="watch-status-text"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>${</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>claimed</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>? "Reward already claimed"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>: "Watch time required"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">                </span>class="timer"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data-timer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>${</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>claimed</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>? "Completed"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>: "00:00 / " +</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>formatTime(</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>campaign.duration</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="progress-track"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">                </span>class="progress-bar"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data-progress&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="campaign-bottom"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="reward"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>${</p>
+<p class="p1"><span class="Apple-converted-space">                </span>claimed</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>? "✓ Reward claimed"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>: "+" +</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>campaign.reward +</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>" WatchCoins"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>class="watch"</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>data-watch</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>${claimed ? "disabled" : ""}&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>${</p>
+<p class="p1"><span class="Apple-converted-space">                </span>claimed</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>? "Already Earned"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>: "Start Watching"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>list.appendChild(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>ACTIVE WATCHERS</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">const activeWatchers =</p>
+<p class="p1"><span class="Apple-converted-space">  </span>new Map();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>START WATCH</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">document</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"campaignList"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.addEventListener(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"click",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>event =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const button =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>event.target.closest(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"[data-watch]"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!button) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const card =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button.closest(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>".campaign"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const id =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card.dataset.id;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const campaign =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>campaigns.find(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>item =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>item.id === id</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!campaign) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data.earnedCampaigns</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.includes(id)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>activeWatchers.has(id)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>startWatcher(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>campaign</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>WATCH TIMER</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function startWatcher(</p>
+<p class="p1"><span class="Apple-converted-space">  </span>card,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>campaign</p>
+<p class="p1">) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const button =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.querySelector(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"[data-watch]"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const timer =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.querySelector(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"[data-timer]"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const progress =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.querySelector(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"[data-progress]"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let watched =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let lastTime =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>performance.now();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let running =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>true;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>button.disabled =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>true;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>button.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"Watching...";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>activeWatchers.set(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>campaign.id,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>true</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const observer =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>new IntersectionObserver(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>entries =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>running =</p>
+<p class="p1"><span class="Apple-converted-space">          </span>entries[0]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.isIntersecting;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>threshold:</p>
+<p class="p1"><span class="Apple-converted-space">          </span>0.65</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>observer.observe(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.querySelector(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>".video-container"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function tick(now) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">      </span>!activeWatchers.has(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>campaign.id</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const delta =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>(now - lastTime) / 1000;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>lastTime =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>now;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">      </span>running &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>!document.hidden</p>
+<p class="p1"><span class="Apple-converted-space">    </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>watched +=</p>
+<p class="p1"><span class="Apple-converted-space">        </span>delta;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">      </span>watched &gt;=</p>
+<p class="p1"><span class="Apple-converted-space">      </span>campaign.duration</p>
+<p class="p1"><span class="Apple-converted-space">    </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>watched =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>campaign.duration;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>progress.style.width =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"100%";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>timer.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"Completed";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>finishCampaign(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>campaign,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>observer</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const percent =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>watched /</p>
+<p class="p1"><span class="Apple-converted-space">        </span>campaign.duration</p>
+<p class="p1"><span class="Apple-converted-space">      </span>) * 100;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>progress.style.width =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>percent + "%";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>timer.textContent =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>formatTime(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>watched</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>+</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>" / "</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>+</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>formatTime(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>campaign.duration</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>requestAnimationFrame(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tick</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>requestAnimationFrame(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tick</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>FINISH CAMPAIGN</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function finishCampaign(</p>
+<p class="p1"><span class="Apple-converted-space">  </span>campaign,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>observer</p>
+<p class="p1">) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>activeWatchers.delete(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>campaign.id</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>observer.disconnect();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.earnedCampaigns</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.includes(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>campaign.id</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>data.earnedCampaigns.push(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>campaign.id</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>data.coins +=</p>
+<p class="p1"><span class="Apple-converted-space">    </span>campaign.reward;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>data.earned +=</p>
+<p class="p1"><span class="Apple-converted-space">    </span>campaign.reward;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>data.history.unshift({</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>title:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>campaign.title,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>amount:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>campaign.reward,</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>date:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>new Date().toISOString()</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveCurrentUser();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateUI();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderCampaigns();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderHistory();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>showReward(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>campaign.reward,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>campaign.brand</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>REWARD POPUP</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function showReward(</p>
+<p class="p1"><span class="Apple-converted-space">  </span>amount,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>brand</p>
+<p class="p1">) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"rewardMessage"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.textContent =</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>"You earned +" +</p>
+<p class="p1"><span class="Apple-converted-space">    </span>amount +</p>
+<p class="p1"><span class="Apple-converted-space">    </span>" WatchCoins from " +</p>
+<p class="p1"><span class="Apple-converted-space">    </span>brand +</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"!";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"rewardPopup"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.classList</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.remove("hidden");</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">document</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"rewardClose"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.onclick = () =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"rewardPopup"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.classList</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.add("hidden");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>HISTORY</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function renderHistory() {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const list =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"historyList"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>!data.history.length</p>
+<p class="p1"><span class="Apple-converted-space">  </span>) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>list.innerHTML = `</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>No rewards yet.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/strong&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="description"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>Complete a promotional</p>
+<p class="p1"><span class="Apple-converted-space">          </span>video to earn WatchCoins.</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>list.innerHTML =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>data.history.forEach(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>item =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const row =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.createElement(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"div"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>row.className =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"transaction";</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>row.innerHTML = `</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${item.title}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/strong&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="transaction-date"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>${new Date(</p>
+<p class="p1"><span class="Apple-converted-space">              </span>item.date</p>
+<p class="p1"><span class="Apple-converted-space">            </span>).toLocaleString()}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="positive"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>+${item.amount}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>list.appendChild(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>PAGE NAVIGATION</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function showPage(page) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>[</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>"home",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>"campaigns",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>"wallet",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>"history",</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>"profile"</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>].forEach(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>name =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>name + "Page"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.classList</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.add("hidden");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>page + "Page"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.classList</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.remove("hidden");</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.querySelectorAll(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>".nav"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.forEach(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>button =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>button.classList.remove(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const active =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.querySelector(</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>`[data-page="${page}"]`</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (active) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>active.classList.add(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>NAV</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">document</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.querySelectorAll(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>".nav"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.forEach(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>button.onclick = () =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>showPage(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>button.dataset.page</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>FILTERS</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">document</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.querySelectorAll(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>".filter"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.forEach(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>button.onclick = () =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectedCategory =</p>
+<p class="p1"><span class="Apple-converted-space">          </span>button.dataset.category;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.querySelectorAll(</p>
+<p class="p1"><span class="Apple-converted-space">            </span>".filter"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>)</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.forEach(</p>
+<p class="p1"><span class="Apple-converted-space">            </span>item =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>item.classList.remove(</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>button.classList.add(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"active"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderCampaigns();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>PROFILE</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">document</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"saveProfile"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.onclick = () =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const name =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"profileName"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.value</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.trim();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!name) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>toast(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"Please enter a name."</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.name =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveCurrentUser();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateUI();</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>toast(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Profile updated!"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>TOAST</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">function toast(message) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const box =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById(</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"toast"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box.textContent =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>message;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>box.classList.add(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"show"</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>() =&gt; {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>box.classList.remove(</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"show"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>2500</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>START</p>
+<p class="p1">========================= */</p>
+<p class="p2"><br></p>
+<p class="p1">if (</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentUserEmail &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>loadCurrentUser()</p>
+<p class="p1">) {</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>showApp();</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
